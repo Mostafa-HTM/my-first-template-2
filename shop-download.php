@@ -13,7 +13,7 @@
                 if($mft_query -> have_posts()) :
                     while($mft_query -> have_posts()) : $mft_query -> the_post();
             ?>
-                <?php get_template_part ('template/section','download') ?>
+            <?php get_template_part ('template/section','download') ?>
             <?php
                     endwhile;
             ?>

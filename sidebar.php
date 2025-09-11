@@ -1,4 +1,31 @@
         <div class="mainSidebar">
+            <section class="sidebar">
+                <h3 class="sidebarTitle">جدیدترین محصولات</h3>
+                <ul>
+                    <?php
+                        $args = [
+                            'post_type' => 'download',
+                            'orderby' => 'id',
+                            'order' => 'DESC',
+                            'posts_per_page' =>4,
+                        ];
+                        $mft_new_query = new WP_Query($args);
+                        if ($mft_new_query -> have_posts(  )) :
+                            while ($mft_new_query -> have_posts(  )) : $mft_new_query -> the_post(  );
+                                
+                    ?>
+                    <li>
+                        <a href="<?php the_permalink(  ); ?>">
+                            <?php the_post_thumbnail([30, 30]); ?>
+                            <?php echo "&nbsp"; ?>
+                            <?php the_title(  ); ?>
+                        </a>
+                    </li>
+                    <?php endwhile; ?>
+                    <?php endif; ?>
+                    <?php wp_reset_postdata(  ); ?>
+                </ul>
+            </section>
             <?php dynamic_sidebar('sidebar-1'); ?>
             <section class="sidebar">
                 <h3 class="sidebarTitle">پر بازدید‌ترین‌ها</h3>

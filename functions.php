@@ -132,4 +132,53 @@ add_action('pre_get_posts', 'mft_filter_search');
 
 
 
+function mft_filter_term($query) {
+    if ($query->is_main_query() && !is_admin() && is_tax()) {
+        $query->set('post_type', 'download');
+    }
+    return $query;
+}
+add_action('pre_get_posts', 'mft_filter_term');
+
+
+
+function unset_url_fields ($fields) {
+    if (isset ($fields ['url'])) {
+        unset ($fields ['url']);
+    }
+    return $fields;
+}
+add_filter( 'comment_form_default_fields', 'unset_url_fields' );
+
+
+
+function unset_email_fields ($fields) {
+    if (isset ($fields ['email'])) {
+        unset ($fields ['email']);
+    }
+    return $fields;
+}
+add_filter( 'comment_form_default_fields', 'unset_email_fields' );
+
+
+
+function set_view_field() {
+    if (is_single ()) {
+        global $post;
+        $count = 1;
+        $view_count = get_post_meta( $post -> ID, 'view', true );
+        if ($view_count) {
+            $count = $view_count +1;
+        }
+        update_post_meta( $post->ID, 'view', $count );
+    }
+}
+add_action( 'wp_head', 'set_view_field' );
+
+
+
+
+
+
+
 ?>

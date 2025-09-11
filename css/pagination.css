@@ -21,19 +21,19 @@
     margin: 0 0 0 10px;
     padding: 0;
     float: right;
-    font-family: farn;
+    font-family: mftn;
 }
 .current {
     padding: 5px 20px;
     background: #144551;
     color: #f1fff1;
-    font-family: farn;
+    font-family: mftn;
 }
 
 .wp-pagenavi > a {
     padding: 5px 20px;
     color: #144551;
-    font-family: farn;
+    font-family: mftn;
 }
 
 .wp-pagenavi > a:hover {
